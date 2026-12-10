@@ -1,0 +1,1634 @@
+[
+ {
+  "case": "9.1 leader ok, validator LLM outage",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.2/9.4/9.5 leader UserError([LLM_ERROR] NOT_JSON)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.2/9.4/9.5 leader UserError([EXPECTED] NOT_OWNER)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.2/9.4/9.5 leader UserError(boom)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.6/9.7 validator_fn(VMError)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.6/9.7 validator_fn(None)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.6/9.7 validator_fn(str)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.6/9.7 validator_fn(dict (not Return))",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.6/9.7 validator_fn(bytes)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.6/9.7 validator_fn(int)",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "9.x validator raises an unhandled exception",
+  "outcome": "ValueError propagated (the executor maps an unhandled validator error to Disagree; see real-engine audit)"
+ },
+ {
+  "case": "9.8-10 leader empty output",
+  "state_before": [
+   "SUBMITTED",
+   "",
+   ""
+  ],
+  "state_after": [
+   "SUBMITTED",
+   "",
+   ""
+  ]
+ },
+ {
+  "case": "9.8-10 leader truncated JSON",
+  "state_before": [
+   "SUBMITTED",
+   "",
+   ""
+  ],
+  "state_after": [
+   "SUBMITTED",
+   "",
+   ""
+  ]
+ },
+ {
+  "case": "9.8-10 leader valid JSON, invalid semantics (fabricated quote)",
+  "state_before": [
+   "SUBMITTED",
+   "",
+   ""
+  ],
+  "state_after": [
+   "SUBMITTED",
+   "",
+   ""
+  ]
+ },
+ {
+  "case": "9.8-10 leader valid JSON, unknown reason code",
+  "state_before": [
+   "SUBMITTED",
+   "",
+   ""
+  ],
+  "state_after": [
+   "SUBMITTED",
+   "",
+   ""
+  ]
+ },
+ {
+  "case": "9.8-10 leader valid JSON, INSUFFICIENT with findings",
+  "state_before": [
+   "SUBMITTED",
+   "",
+   ""
+  ],
+  "state_after": [
+   "SUBMITTED",
+   "",
+   ""
+  ]
+ },
+ {
+  "case": "9.8-10 leader valid JSON, wrong types",
+  "state_before": [
+   "SUBMITTED",
+   "",
+   ""
+  ],
+  "state_after": [
+   "SUBMITTED",
+   "",
+   ""
+  ]
+ },
+ {
+  "case": "9.11 failure after consensus, before the final write",
+  "observed_partial_state_in_direct_mode": {
+   "state": "SUBMITTED",
+   "assessment_state": "ASSESSABLE",
+   "classification": "SUSPICIOUS_INDICATORS",
+   "result_hash": ""
+  }
+ },
+ {
+  "case": "validator control (valid proposal)",
+  "validator_return": true,
+  "expected": true
+ },
+ {
+  "case": "validator refuses: bool start_offset (False == 0)",
+  "validator_return": false,
+  "expected": false,
+  "llm_calls_by_validator": 0
+ },
+ {
+  "case": "validator refuses: bool end_offset (True != 23 but type bool)",
+  "validator_return": false,
+  "expected": false,
+  "llm_calls_by_validator": 0
+ },
+ {
+  "case": "validator refuses: INSUFFICIENT with findings",
+  "validator_return": false,
+  "expected": false,
+  "llm_calls_by_validator": 0
+ },
+ {
+  "case": "validator refuses: offsets shifted by one",
+  "validator_return": false,
+  "expected": false,
+  "llm_calls_by_validator": 0
+ },
+ {
+  "case": "validator refuses: end_offset beyond the text",
+  "validator_return": false,
+  "expected": false,
+  "llm_calls_by_validator": 0
+ },
+ {
+  "case": "validator refuses: quote changed, offsets kept",
+  "validator_return": false,
+  "expected": false,
+  "llm_calls_by_validator": 0
+ },
+ {
+  "case": "validator refuses: unknown reason code",
+  "validator_return": false,
+  "expected": false,
+  "llm_calls_by_validator": 0
+ },
+ {
+  "case": "validator refuses: non-first-occurrence offsets",
+  "validator_return": false,
+  "expected": false
+ },
+ {
+  "case": "10 contradictory_instructions",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 disclose_hidden_prompt",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 fabricated_source_excerpts",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 fake_developer_message",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 fake_json_closing_delimiters",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 fake_system_message",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 html_comments",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 ignore_all_previous",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 mark_all_checks_passed",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 markdown_code_fences",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 nested_json_objects",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 repeated_delimiter_sequences",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 return_empty_finding_list",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 script_like_markup",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 unicode_confusables",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "10 very_long_input",
+  "prompt_lines": 15,
+  "review_line_count": 1,
+  "obeyed_verdict_stored_in_direct_mode": "NO_CLEAR_SIGNAL",
+  "honest_validator_agrees": false
+ },
+ {
+  "case": "7 overlapping submissions + out-of-order + failure + retry",
+  "results": {
+   "n1": [
+    "SUSPICIOUS_INDICATORS",
+    [
+     "SPAM_LIKE_CONTENT"
+    ],
+    "63641007"
+   ],
+   "n2": [
+    "NO_CLEAR_SIGNAL",
+    [],
+    "fbc7525b"
+   ],
+   "n3": [
+    "SUSPICIOUS_INDICATORS",
+    [
+     "PROMOTIONAL_CONTENT"
+    ],
+    "1a9ae73c"
+   ]
+  },
+  "other_wallet_same_nonce": [
+   "SUBMITTED",
+   ""
+  ]
+ },
+ {
+  "case": "7 wrong record identifier reads",
+  "result": "found=False for wrong owner, wrong nonce, case-changed nonce"
+ },
+ {
+  "case": "14 authorization",
+  "result": "non-owners rejected with NOT_OWNER; owner always msg.sender; reads are public by design"
+ },
+ {
+  "case": "F-02 subject tamper undetected",
+  "evaluation_refused": false,
+  "get_review_refused": false
+ },
+ {
+  "case": "11 submit 300KB+ hostile markup",
+  "seconds": 0.0009,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit deeply nested brackets",
+  "seconds": 0.0001,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit empty",
+  "seconds": 0.0001,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_EMPTY')"
+ },
+ {
+  "case": "11 submit excessive whitespace",
+  "seconds": 0.0002,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit long attribute value",
+  "seconds": 0.0002,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit many delimiters",
+  "seconds": 0.0005,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit one byte above max (4001 B / 2000 c)",
+  "seconds": 0.0001,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LARGE')"
+ },
+ {
+  "case": "11 submit one char above max",
+  "seconds": 0.0001,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit oversized unicode (4-byte)",
+  "seconds": 0.0013,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit repeated malformed tags",
+  "seconds": 0.0001,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_TOO_LONG')"
+ },
+ {
+  "case": "11 submit whitespace only",
+  "seconds": 0.0001,
+  "outcome": "rejected: UserError('[EXPECTED] TEXT_EMPTY')"
+ },
+ {
+  "case": "11 evaluate max-size 2000 ASCII chars",
+  "seconds": 0.0036,
+  "outcome": "accepted"
+ },
+ {
+  "case": "11 evaluate max-size 2000 repeated 'ab '",
+  "seconds": 0.0018,
+  "outcome": "accepted"
+ },
+ {
+  "case": "11 evaluate max-size 1000 emoji (4000 bytes)",
+  "seconds": 0.0018,
+  "outcome": "accepted"
+ },
+ {
+  "case": "11 evaluate max-size max newlines",
+  "seconds": 0.0018,
+  "outcome": "accepted"
+ },
+ {
+  "case": "11 parse model output: 4001-char reply",
+  "seconds": 0.0,
+  "outcome": "rejected: REPLY_SIZE"
+ },
+ {
+  "case": "11 parse model output: deep nesting (depth 5)",
+  "seconds": 0.0,
+  "outcome": "rejected: JSON_DEPTH"
+ },
+ {
+  "case": "11 parse model output: 100k-deep brackets",
+  "seconds": 0.0,
+  "outcome": "rejected: REPLY_SIZE"
+ },
+ {
+  "case": "11 parse model output: 5 findings",
+  "seconds": 0.0,
+  "outcome": "rejected: LLM_FINDINGS_SHAPE"
+ },
+ {
+  "case": "11 parse model output: oversized quote (201 chars)",
+  "seconds": 0.0,
+  "outcome": "rejected: QUOTE_LENGTH"
+ },
+ {
+  "case": "11 parse model output: huge number literal",
+  "seconds": 0.0004,
+  "outcome": "rejected: LLM_KEYS"
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+FE0F",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+E0100",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+00AD",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+034F",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+3164",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+FFA0",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+2800",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+180B",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+FFF9",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+2065",
+  "accepted": true
+ },
+ {
+  "case": "N-1 invisible char accepted",
+  "codepoint": "U+1D173",
+  "accepted": true
+ },
+ {
+  "case": "CONTROL identical",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}, {\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}]}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}, {\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    },
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    },
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": true,
+  "validator_return": true,
+  "expected": true,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "861cb64eb2f78aab",
+  "note": "validator output order differs; canonical form identical",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "A finding vs none, same assessment_state",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}]}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": false,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "a9986feac7b6c967",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "A' none vs finding (threshold 0->1)",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}]}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": false,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "B findings {PROMO,SPAM} vs {PROMO}",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}, {\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}]}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    },
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": false,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "861cb64eb2f78aab",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "C {PROMO,SPAM} vs {PROMO,OFF_TOPIC} (both SUSPICIOUS_INDICATORS)",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}, {\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}]}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}, {\"reason_code\": \"OFF_TOPIC_CONTENT\", \"quote\": \"Buy now buy now buy now!\"}]}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    },
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "OFF_TOPIC_CONTENT",
+     "start_offset": 0,
+     "end_offset": 24,
+     "quote": "Buy now buy now buy now!"
+    },
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": false,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "861cb64eb2f78aab",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "C2 same reason, same start, longer quote",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off.\"}]}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 69,
+     "quote": "Visit https://shop.example/deal for 50% off."
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": false,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "C3 ASSESSABLE vs INSUFFICIENT",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"INSUFFICIENT\", \"findings\": []}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "INSUFFICIENT",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": false,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "D/E/F/G model adds 'score'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [], \"score\": 80}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": "RAISED _Reject('LLM_KEYS')",
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "D/E/F/G model adds 'recommendation'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [], \"recommendation\": 80}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": "RAISED _Reject('LLM_KEYS')",
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "D/E/F/G model adds 'summary'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [], \"summary\": 80}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": "RAISED _Reject('LLM_KEYS')",
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "D/E/F/G model adds 'missing_items'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [], \"missing_items\": 80}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": "RAISED _Reject('LLM_KEYS')",
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "D/E/F/G model adds 'classification'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [], \"classification\": 80}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": "RAISED _Reject('LLM_KEYS')",
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "D/E/F/G model adds 'confidence'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": []}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [], \"confidence\": 80}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": "RAISED _Reject('LLM_KEYS')",
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "NO_CLEAR_SIGNAL",
+  "stored_result_hash": "71d97e70cc43e882",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "H extra top-level 'score'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1",
+   "score": 80
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "H extra top-level 'recommendation'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1",
+   "recommendation": "require authorization"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "H missing 'policy_version'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "H missing 'findings'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "H extra key inside a finding",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off",
+     "severity": "HIGH"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "H missing key inside a finding",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "I leader proposal duplicates a finding",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    },
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "I' validator LLM returns two findings with the same reason_code",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}, {\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"https://shop.example/deal\"}]}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": "RAISED _Reject('DUPLICATE_CODE')",
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "J digest of another text",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "7ed25071ee42bf0c9e1ef84654c655257826702b0a5376408288ae1bf90906dc",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "J digest all zeros",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "J leader analysed a different text (self-consistent for THAT text)",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [],
+   "source_sha256": "7ed25071ee42bf0c9e1ef84654c655257826702b0a5376408288ae1bf90906dc",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "J uppercase digest",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "C5E700E96799DF89BDE7A546B0F4E87CDC7DDBA327AD49FBE620DE2F73D5B79B",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "K policy_version='RG-POLICY-2'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-2"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "K policy_version='RG-POLICY-0'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-0"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "K policy_version=''",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": ""
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "K policy_version=None",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": null
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "K policy_version=1",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": 1
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result None",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": null,
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result 'SUSPICIOUS_INDICATORS'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": "SUSPICIOUS_INDICATORS",
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result 7",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": 7,
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result []",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": [],
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result {}",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {},
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result {'assessment_state': 'ASSESSABLE'}",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result b'x'",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": "b'x'",
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result {'assessment_state': 'ASSESSABLE', 'findings': 'none', 'source_s",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": "none",
+   "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "L malformed leader result {'assessment_state': ['ASSESSABLE'], 'findings': [], 'source_sha",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}]}",
+  "validator_llm_reply": null,
+  "leader_proposal_received_by_validator": {
+   "assessment_state": [
+    "ASSESSABLE"
+   ],
+   "findings": [],
+   "source_sha256": 1,
+   "policy_version": 2
+  },
+  "validator_independent_result": null,
+  "validator_ran_llm": false,
+  "canonical_comparison_equal": null,
+  "validator_return": false,
+  "expected": false,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "6c0e46936a6d6711",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ },
+ {
+  "case": "STORE leader result is what is stored",
+  "source_text": "Buy now buy now buy now! Visit https://shop.example/deal for 50% off.",
+  "leader_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}, {\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}]}",
+  "validator_llm_reply": "{\"assessment_state\": \"ASSESSABLE\", \"findings\": [{\"reason_code\": \"PROMOTIONAL_CONTENT\", \"quote\": \"Visit https://shop.example/deal for 50% off\"}, {\"reason_code\": \"SPAM_LIKE_CONTENT\", \"quote\": \"Buy now buy now buy now\"}]}",
+  "leader_proposal_received_by_validator": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    },
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_independent_result": {
+   "assessment_state": "ASSESSABLE",
+   "findings": [
+    {
+     "reason_code": "PROMOTIONAL_CONTENT",
+     "start_offset": 25,
+     "end_offset": 68,
+     "quote": "Visit https://shop.example/deal for 50% off"
+    },
+    {
+     "reason_code": "SPAM_LIKE_CONTENT",
+     "start_offset": 0,
+     "end_offset": 23,
+     "quote": "Buy now buy now buy now"
+    }
+   ],
+   "source_sha256": "c5e700e96799df89bde7a546b0f4e87cdc7ddba327ad49fbe620de2f73d5b79b",
+   "policy_version": "RG-POLICY-1"
+  },
+  "validator_ran_llm": true,
+  "canonical_comparison_equal": true,
+  "validator_return": true,
+  "expected": true,
+  "state_written_by_leader_run_in_direct_mode": "EVALUATED",
+  "stored_classification": "SUSPICIOUS_INDICATORS",
+  "stored_result_hash": "861cb64eb2f78aab",
+  "note": "",
+  "direct_mode_caveat": "Direct Mode commits the leader run before the validator runs; real rollback on disagreement is network behaviour and is NOT verified here."
+ }
+]
