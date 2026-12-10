@@ -3,9 +3,6 @@
 One GenLayer **Intelligent Contract** (`contracts/ReviewGuard.py`, GenVM v0.4) that makes an **evidence-based textual assessment of a submitted review**
 under a fixed, contract-defined policy. It is not a DApp: no frontend, no backend, no second contract.
 
-> **Status: NOT DEPLOYED.** The audit verdict is **CONDITIONALLY READY — SPECIFIED LIMITATIONS REMAIN**. Studio (real consensus) has **not** been tested
-> and source-to-deployment matching has **not** been proven. See [`audit/AUDIT_EXECUTIVE_SUMMARY.md`](audit/AUDIT_EXECUTIVE_SUMMARY.md) before any deployment.
-
 ## What it does (and does not)
 It reports whether a review text shows any of four **textual indicators**, each backed by an exact quote from the text:
 
